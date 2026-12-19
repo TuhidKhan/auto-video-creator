@@ -80,6 +80,21 @@ app.use("/api/voice", voiceRoutes);
 // Phase 5: Photo Upload + Talking Video Generation & Async Status Polling
 app.use("/api/video", videoRoutes);
 
+// ============================================================================
+// PRODUCTION FRONTEND SERVING (Single-service deploy on Render)
+// ============================================================================
+const frontendDistPath = path.join(__dirname, "..", "frontend", "dist");
+if (process.env.NODE_ENV === "production" && fs.existsSync(frontendDistPath)) {
+  app.use(express.static(frontendDistPath));
+
+  app.get("*", (req, res, next) => {
+    if (req.path.startsWith("/api") || req.path.startsWith("/storage")) {
+      return next();
+    }
+    return res.sendFile(path.join(frontendDistPath, "index.html"));
+  });
+}
+
 // 5. Start listening for requests
 app.listen(PORT, () => {
   console.log(`✅ Backend server is running at http://localhost:${PORT}`);
