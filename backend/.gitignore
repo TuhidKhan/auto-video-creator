@@ -1,0 +1,8 @@
+# Never upload secret API keys or heavy node_modules to GitHub!
+node_modules/
+.env
+storage/scripts/*
+storage/audio/*
+storage/photos/*
+storage/videos/*
+!storage/**/.gitkeep

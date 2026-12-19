@@ -1,0 +1,19 @@
+{
+  "name": "auto-video-creator-backend",
+  "version": "1.0.0",
+  "description": "Backend server for Auto Video Creator (Phase 3 Project)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@gradio/client": "^2.9.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "msedge-tts": "^2.1.1",
+    "multer": "^1.4.5-lts.1"
+  }
+}
